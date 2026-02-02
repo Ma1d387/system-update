@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Systemprozess</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #00ff00;
+    font-family: Consolas, monospace;
+    height: 100%;
+    overflow: hidden;
+}
+
+#terminal {
+    padding: 20px;
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+#scare {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+#scare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<div id="scare">
+    <img src="https://i.imgur.com/9QZ7Z5R.jpg">
+    <audio id="scream">
+        <source src="https://www.soundjay.com/human/sounds/scream-01.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+const lines = [
+    "Initialisiere Systemscan...",
+    "Verbinde mit Remote-Server 185.77.204.19",
+    "Zugriff gewährt.",
+    "IP-Adresse erkannt.",
+    "Standort wird ermittelt...",
+    "Windows Kernel Zugriff: OK",
+    "Extrahiere Benutzerdaten...",
+    "Passwörter werden kopiert...",
+    "Kamera-Zugriff: AKTIV",
+    "Mikrofon-Zugriff: AKTIV",
+    "WARNUNG: Benutzer entdeckt.",
+    "",
+    "LÖSCHUNG STARTET IN 5 SEKUNDEN"
+];
+
+let i = 0;
+
+function typeLine() {
+    if (i < lines.length) {
+        terminal.textContent += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 600);
+    } else {
+        setTimeout(jumpScare, 1500);
+    }
+}
+
+function jumpScare() {
+    document.body.requestFullscreen?.();
+    document.getElementById("terminal").style.display = "none";
+    const scare = document.getElementById("scare");
+    scare.style.display = "flex";
+    const scream = document.getElementById("scream");
+    scream.volume = 1.0;
+    scream.play();
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
